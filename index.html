@@ -305,14 +305,17 @@ function api(fn){
   // 구글 로그인 상태와 상관없이 열리도록, 쿠키 없이 Apps Script에 요청한다
   var tries = fn === 'saveDraft' || fn === 'submitSelf' ? 1 : 2;
   function once(){
+    var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var tm = ctl ? setTimeout(function(){ ctl.abort(); }, fn === 'getExhibitPage' ? 30000 : 45000) : 0;
     return fetch(API_URL, {
-      method: 'POST', credentials: 'omit', redirect: 'follow',
+      method: 'POST', credentials: 'omit', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
       headers: {'Content-Type': 'text/plain;charset=utf-8'},
       body: JSON.stringify({fn: fn, args: args})
     }, function(){ var e = new Error('인터넷 연결을 확인하고 다시 시도해 주세요.'); e.net = true; throw e; }).then(function(r){
       if (!r.ok) { var e = new Error('서버가 잠시 바빠요. 잠시 후 다시 시도해 주세요.'); e.net = true; throw e; }
       return r.json();
     }).then(function(j){
+      clearTimeout(tm);
       if (!j || !j.ok) throw new Error((j && j.error) || '요청을 처리하지 못했어요.');
       return j.result;
     });
@@ -388,7 +391,7 @@ function render(){
     var html = '<details class="film" id="exDet"><summary>내 전시회 계획서 (' + DATA.exhibit + '쪽)</summary><div class="pages">';
     for (var p = 0; p < DATA.exhibit; p++) html += '<div class="pgbox" id="pb' + p + '"><img id="pg' + p + '" alt="' + (p+1) + '쪽"><div class="pgmsg" id="pm' + p + '">' + (p+1) + '쪽 불러오는 중…</div></div>';
     $('exhibit').innerHTML = html + '</div></details>';
-    var exState = [];   // 쪽마다: 0 대기, 1 불러오는 중, 2 완료
+    var exState = [], lastErr = '';   // 쪽마다: 0 대기, 1 불러오는 중, 2 완료
     // 큰 그림을 data 주소 대신 Blob으로 바꿔 넣는다 (휴대폰 메모리·표시 안정성)
     function toBlobUrl(src){
       try {
@@ -405,13 +408,13 @@ function render(){
       return api('getExhibitPage', CODE, p, DATA.student.ban, DATA.student.no).then(function(src){
         var img = $('pg' + p);
         img.onload = function(){ exState[p] = 2; $('pm' + p).style.display = 'none'; img.style.display = 'block'; };
-        img.onerror = function(){ exState[p] = 0; fail(p, attempt); };
+        img.onerror = function(){ exState[p] = 0; lastErr = '그림 표시 오류'; fail(p, attempt); };
         img.src = toBlobUrl(src);
-      }).catch(function(){ exState[p] = 0; fail(p, attempt); });
+      }).catch(function(e){ exState[p] = 0; lastErr = (e && e.message) || String(e); fail(p, attempt); });
     }
     function fail(p, attempt){
       if ((attempt || 0) < 2) { setTimeout(function(){ loadPage(p, (attempt || 0) + 1); }, 1500 * ((attempt || 0) + 1)); return; }
-      $('pm' + p).innerHTML = (p+1) + '쪽을 불러오지 못했어요. <button type="button" class="pgretry" data-p="' + p + '">다시 불러오기</button>';
+      $('pm' + p).innerHTML = (p+1) + '쪽을 불러오지 못했어요.<br><span style="font-size:12px">(' + esc(lastErr) + ')</span><br><button type="button" class="pgretry" data-p="' + p + '">다시 불러오기</button>';
     }
     function loadAll(){
       var chain = Promise.resolve();
