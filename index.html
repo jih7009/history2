@@ -78,6 +78,8 @@
   .qa .a.empty{color:var(--faint);font-style:normal;border-left-color:transparent;padding-left:0}
   details.film > .muted{margin:0 0 16px!important}
   .pages{padding-bottom:10px}
+  .pgbox{margin-top:10px}.pages .pgbox img{display:none;margin-top:0}.pgmsg{padding:28px 14px;text-align:center;color:var(--faint);font-size:14px;border:1px dashed var(--line);border-radius:12px;background:var(--fill)}
+  .pgretry{margin-left:6px;padding:8px 14px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;cursor:pointer}
   .pages img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--fill);min-height:140px;box-shadow:0 2px 10px rgba(60,45,20,.07)}
 
    
@@ -384,18 +386,42 @@ function render(){
     $('exhibit').innerHTML = '<p class="muted" style="margin:0">스캔본을 준비하고 있어요. 준비되면 이 자리에 내 전시회 계획서가 보여요.</p>';
   } else {
     var html = '<details class="film" id="exDet"><summary>내 전시회 계획서 (' + DATA.exhibit + '쪽)</summary><div class="pages">';
-    for (var p = 0; p < DATA.exhibit; p++) html += '<img id="pg' + p + '" alt="' + (p+1) + '쪽 불러오는 중">';
+    for (var p = 0; p < DATA.exhibit; p++) html += '<div class="pgbox" id="pb' + p + '"><img id="pg' + p + '" alt="' + (p+1) + '쪽"><div class="pgmsg" id="pm' + p + '">' + (p+1) + '쪽 불러오는 중…</div></div>';
     $('exhibit').innerHTML = html + '</div></details>';
-    var exLoaded = false;
-    
-    $('exDet').addEventListener('toggle', function(){
-      if (!this.open || exLoaded) return;
-      exLoaded = true;
-      (function load(p){
-        if (p >= DATA.exhibit) return;
-        api('getExhibitPage', CODE, p, DATA.student.ban, DATA.student.no).then(function(src){ $('pg' + p).src = src; load(p + 1); })
-          .catch(function(){ $('pg' + p).alt = (p+1) + '쪽을 불러오지 못했어요.'; load(p + 1); });
-      })(0);
+    var exState = [];   // 쪽마다: 0 대기, 1 불러오는 중, 2 완료
+    // 큰 그림을 data 주소 대신 Blob으로 바꿔 넣는다 (휴대폰 메모리·표시 안정성)
+    function toBlobUrl(src){
+      try {
+        var i = src.indexOf(','), mime = src.slice(5, src.indexOf(';')), bin = atob(src.slice(i + 1));
+        var buf = new Uint8Array(bin.length);
+        for (var k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
+        return URL.createObjectURL(new Blob([buf], {type: mime}));
+      } catch (e) { return src; }
+    }
+    function loadPage(p, attempt){
+      if (exState[p] === 1 || exState[p] === 2) return Promise.resolve();
+      exState[p] = 1;
+      $('pm' + p).textContent = (p+1) + '쪽 불러오는 중…' + (attempt ? ' (다시 시도 ' + attempt + ')' : '');
+      return api('getExhibitPage', CODE, p, DATA.student.ban, DATA.student.no).then(function(src){
+        var img = $('pg' + p);
+        img.onload = function(){ exState[p] = 2; $('pm' + p).style.display = 'none'; img.style.display = 'block'; };
+        img.onerror = function(){ exState[p] = 0; fail(p, attempt); };
+        img.src = toBlobUrl(src);
+      }).catch(function(){ exState[p] = 0; fail(p, attempt); });
+    }
+    function fail(p, attempt){
+      if ((attempt || 0) < 2) { setTimeout(function(){ loadPage(p, (attempt || 0) + 1); }, 1500 * ((attempt || 0) + 1)); return; }
+      $('pm' + p).innerHTML = (p+1) + '쪽을 불러오지 못했어요. <button type="button" class="pgretry" data-p="' + p + '">다시 불러오기</button>';
+    }
+    function loadAll(){
+      var chain = Promise.resolve();
+      for (var p = 0; p < DATA.exhibit; p++) (function(p){ chain = chain.then(function(){ return loadPage(p, 0); }); })(p);
+    }
+    $('exDet').addEventListener('toggle', function(){ if (this.open) loadAll(); });
+    $('exDet').querySelector('summary').addEventListener('click', function(){ setTimeout(function(){ if ($('exDet').open) loadAll(); }, 0); });
+    $('exhibit').addEventListener('click', function(e){
+      var b = e.target.closest && e.target.closest('.pgretry');
+      if (b) loadPage(Number(b.getAttribute('data-p')), 0);
     });
   }
 
