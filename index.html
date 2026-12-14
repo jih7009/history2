@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한국사2 자기평가서 · 부석고등학교</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto&#43;Serif&#43;KR:wght@600;700;900&amp;display=swap">
+<style>
+   
+  :root{
+    --ink:#24211c; --sub:#6f6a60; --faint:#a39d92; --line:#ebe4d6; --paper:#f5efe3; --card:#fffdf8;
+    --accent:#b23a2b; --accent-soft:#f8e7e1;         
+    --jade:#2f6f66; --jade-soft:#e3f0ed;             
+    --ok:#2f6f66; --ok-soft:#e3f0ed;
+    --warn:#a8741c; --warn-soft:#f7ecd6;             
+    --fill:#f3ede1;
+    --serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;
+    --shadow:0 1px 2px rgba(60,45,20,.05),0 6px 20px rgba(60,45,20,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;color:var(--ink);
+    font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;word-break:keep-all}
+  body{background:var(--paper);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+   
+  .dancheong{height:8px;background:
+    repeating-linear-gradient(90deg,#2f6f66 0 22px,#f5efe3 22px 25px,#b23a2b 25px 37px,#f5efe3 37px 40px,#c99a3b 40px 48px,#f5efe3 48px 51px,#2b4a6b 51px 63px,#f5efe3 63px 66px);
+    box-shadow:0 1px 0 rgba(0,0,0,.06)}
+
+  .wrap{max-width:720px;margin:0 auto;padding:22px 18px 130px}
+
+   
+  header.top{position:relative;padding:14px 2px 22px;margin-bottom:8px}
+  header.top:after{content:"";display:block;height:1px;margin-top:20px;
+    background:linear-gradient(90deg,var(--ink) 0 48px,transparent 48px 54px,var(--line) 54px)}
+  .school{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--accent);display:flex;align-items:center;gap:6px}
+  .school:before{content:"";width:6px;height:6px;background:var(--accent);transform:rotate(45deg)}
+  h1{font-family:var(--serif);font-weight:900;font-size:27px;line-height:1.35;margin:6px 0 0;letter-spacing:-.01em}
+  .who{margin-top:8px;font-size:15px;color:var(--sub)}
+  .who b{color:var(--ink);font-weight:700}
+  .logout{position:absolute;right:0;top:12px;background:transparent;border:1px solid #d9d0be;border-radius:999px;
+    padding:5px 14px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;transition:.15s}
+  .logout:hover{background:#fff;color:var(--ink)}
+
+   
+  .card{background:var(--card);border-radius:22px;padding:24px 22px;margin:0 0 14px;box-shadow:var(--shadow);border:1px solid rgba(235,228,214,.7)}
+  .card h2{font-family:var(--serif);font-weight:700;font-size:18.5px;line-height:1.45;margin:0 0 14px;
+    display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+  .card h2 .tag{margin-top:3px}
+  .tag{white-space:nowrap;flex-shrink:0;font-family:Pretendard,system-ui,sans-serif;font-size:12px;font-weight:700;
+    padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+  .muted{color:var(--sub);font-size:14px}
+
+   
+  .setuk{white-space:pre-wrap;font-family:var(--serif);font-weight:600;font-size:15.5px;line-height:1.9;
+    background:#fbf6ea;border-radius:14px;padding:16px 18px 16px 20px;position:relative;color:#2d2923}
+  .setuk:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:var(--accent)}
+
+   
+  details.film{border-top:1px solid var(--line);padding:0}
+  details.film:first-of-type{border-top:none}
+  details.film summary{cursor:pointer;font-weight:700;font-size:16px;list-style:none;display:flex;justify-content:space-between;align-items:center;
+    padding:15px 2px;-webkit-tap-highlight-color:transparent}
+  details.film summary::-webkit-details-marker{display:none}
+  details.film summary:after{content:"펼치기";font-size:12.5px;color:var(--faint);font-weight:600;padding-right:18px;
+    background:no-repeat right center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23a39d92' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+  details.film[open] summary:after{content:"접기";
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.5 6 4l3.5 3.5' fill='none' stroke='%23b23a2b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");color:var(--accent)}
+  details.film[open] summary{color:var(--accent)}
+  .qa{margin:0 0 16px;background:var(--fill);border-radius:14px;padding:4px 16px 14px}
+  .qa .q{font-size:13.5px;color:var(--sub);margin-top:14px;font-weight:600}
+  .qa .a{white-space:pre-wrap;font-size:15px;margin-top:4px;padding-left:10px;border-left:2px solid #d8cdb8}
+  .qa .a.empty{color:var(--faint);font-style:normal;border-left-color:transparent;padding-left:0}
+  details.film > .muted{margin:0 0 16px!important}
+  .pages{padding-bottom:10px}
+  .pages img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--fill);min-height:140px;box-shadow:0 2px 10px rgba(60,45,20,.07)}
+
+   
+  .q-block{margin:0 0 26px}
+  .q-block label{display:block;font-weight:700;font-size:16px;line-height:1.5}
+  .q-block .guide{font-size:13.5px;color:var(--sub);margin:5px 0 10px;line-height:1.6}
+  .q-block.important{background:#fbf3df;border-radius:16px;padding:16px;position:relative}
+  textarea{width:100%;font:inherit;font-size:15.5px;line-height:1.7;color:var(--ink);border:1.5px solid transparent;border-radius:14px;
+    padding:12px 14px;resize:vertical;background:var(--fill);transition:border-color .15s,background .15s;-webkit-appearance:none}
+  .q-block.important textarea{background:#fffdf8}
+  textarea:focus{outline:none;border-color:var(--jade);background:#fff;box-shadow:0 0 0 4px rgba(47,111,102,.10)}
+  textarea[readonly]{color:var(--sub)}
+  .count{text-align:right;font-size:12px;color:var(--faint);margin-top:4px}
+  .req{display:inline-block;color:var(--accent);background:var(--accent-soft);font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:2px}
+
+   
+  button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .btn{background:var(--accent);color:#fff;border:none;border-radius:14px;padding:13px 20px;font-weight:700;font-size:16px;transition:transform .08s,filter .15s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:scale(.98)}
+  .btn:disabled{opacity:.45;cursor:default;transform:none}
+  .btn.ghost{background:transparent;color:var(--sub);border:1px solid #d9d0be}
+  .backbtn{margin:4px 0 6px;padding:7px 14px;font-size:13.5px;border-radius:999px}
+
+   
+  .login{max-width:400px;margin:9vh auto 0;text-align:center}
+  .seal{width:68px;height:68px;margin:0 auto 18px;border-radius:12px;background:var(--accent);color:#fff;
+    font-family:var(--serif);font-weight:900;font-size:22px;line-height:1.05;letter-spacing:.02em;
+    display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(-4deg);
+    box-shadow:inset 0 0 0 3px var(--accent),inset 0 0 0 4.5px rgba(255,255,255,.55),0 6px 16px rgba(178,58,43,.25)}
+  .login .school{justify-content:center}
+  .login h1{font-size:30px}
+  .login > .muted{margin:14px 0 0;line-height:1.75}
+  .login input{width:100%;font:inherit;font-size:26px;font-weight:700;letter-spacing:.42em;text-indent:.42em;text-align:center;text-transform:uppercase;
+    border:1.5px solid transparent;border-radius:16px;padding:16px;margin:26px 0 10px;background:var(--card);box-shadow:var(--shadow);color:var(--ink);-webkit-appearance:none}
+  .login input::placeholder{color:#cfc6b4}
+  .login input:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 4px rgba(47,111,102,.12)}
+  .login .btn{padding:16px;font-size:17px;border-radius:16px}
+  .err{color:var(--accent);font-size:14px;min-height:22px}
+
+   
+  .bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    box-shadow:0 -6px 20px rgba(60,45,20,.08);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bar .in{max-width:720px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .bar .btn{padding:12px 22px}
+  .save{font-size:13px;color:var(--sub)}
+  .save.ok{color:var(--ok)}
+  .badge{display:inline-block;font-size:12.5px;font-weight:700;padding:4px 11px;border-radius:999px}
+  .badge.done{background:var(--ok-soft);color:var(--ok)}
+  .badge.draft{background:var(--fill);color:var(--sub)}
+  .notice{background:var(--jade-soft);color:var(--jade);border-radius:16px;padding:14px 16px;font-size:14.5px;font-weight:600;margin-bottom:14px}
+
+  .hide{display:none!important}
+  .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:s .8s linear infinite;vertical-align:-3px}
+  .save .spin{border-color:#d9d0be;border-top-color:var(--ink)}
+  @keyframes s{to{transform:rotate(360deg)}}
+
+   
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}
+  .stat{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:22px;line-height:1.2;font-weight:800}
+  .stat span{font-size:12px;color:var(--sub);font-weight:600}
+  .stat.st-done b{color:var(--ok)} .stat.st-draft b{color:var(--warn)} .stat.st-none b{color:var(--faint)}
+  .adm-ban{padding:20px 14px 12px}
+  .adm-ban h2{font-size:18px;padding:0 8px;margin-bottom:8px;align-items:center}
+  .adm-ban h2 .muted{font-family:Pretendard,system-ui,sans-serif;font-size:13px;font-weight:600}
+  .prog{height:6px;border-radius:99px;background:var(--fill);margin:0 8px 10px;overflow:hidden}
+  .prog i{display:block;height:100%;border-radius:99px;background:var(--jade)}
+  .adm-row{display:flex;justify-content:space-between;align-items:center;width:100%;background:transparent;border:none;border-radius:12px;
+    padding:11px 10px;margin:0;font-size:15px;text-align:left;color:var(--ink);transition:background .12s}
+  .adm-row + .adm-row{border-top:1px solid var(--line);border-radius:0}
+  .adm-row:hover{background:var(--fill)}
+  .adm-row > span:last-child{font-size:12.5px;padding:3px 10px;border-radius:999px}
+  .adm-row .st-done{background:var(--ok-soft)} .adm-row .st-draft{background:var(--warn-soft)} .adm-row .st-none{background:transparent}
+  .st-done{color:var(--ok);font-weight:700}
+  .st-draft{color:var(--warn);font-weight:700}
+  .st-none{color:var(--faint);font-weight:600}
+  .foot{font-size:12px;color:var(--faint);text-align:center;margin-top:30px;letter-spacing:.02em}
+
+  @media (max-width:420px){
+    .wrap{padding:16px 14px 130px}
+    .card{padding:20px 18px;border-radius:20px}
+    h1{font-size:24px}
+    .login h1{font-size:27px}
+    .stat b{font-size:19px}
+  }
+</style>
+</head>
+<body>
+<div class="dancheong" aria-hidden="true"></div>
+<div class="wrap">
+
+  
+  <section id="loginView" class="login">
+    <div class="seal" aria-hidden="true">韓史</div>
+    <div class="school" id="schoolName"></div>
+    <h1 id="pageTitle"></h1>
+    <p class="muted">선생님께 받은 <b>개인 코드 6자리</b>를 입력하세요.<br>내 1학기 세특과 2학기 수행평가 자료를 확인하고 자기평가서를 쓸 수 있어요.</p>
+    <input id="codeInput" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="······">
+    <div class="err" id="loginErr"></div>
+    <button class="btn" id="loginBtn" style="width:100%">확인</button>
+    <p class="foot" id="footTeacher"></p>
+  </section>
+
+  
+  <section id="adminView" class="hide">
+    <header class="top">
+      <button class="logout" type="button">로그아웃</button>
+      <div class="school">관리자 화면</div>
+      <h1>자기평가서 제출 현황</h1>
+      <div class="who" id="adminSum"></div>
+    </header>
+    <p class="muted">학생 이름을 누르면 그 학생 화면을 볼 수 있어요. 보기 전용이라 아무것도 저장되지 않아요.</p>
+    <div id="adminList"></div>
+  </section>
+
+  
+  <section id="mainView" class="hide">
+    <button class="btn ghost backbtn hide" id="backBtn">← 제출 현황으로</button>
+    <header class="top">
+      <button class="logout" type="button">로그아웃</button>
+      <div class="school" id="schoolName2"></div>
+      <h1 id="pageTitle2"></h1>
+      <div class="who" id="who"></div>
+    </header>
+
+    <div id="submittedNotice" class="notice hide"></div>
+
+    <div class="card">
+      <h2>1학기 과목별 세부능력 및 특기사항 <span class="tag">확인</span></h2>
+      <div id="setuk" class="setuk"></div>
+      <div id="setukReq" style="margin-top:16px"></div>
+    </div>
+
+    <div class="card">
+      <h2>2학기 수행평가 ① 근현대사 영화 감상 <span class="tag">내 답안</span></h2>
+      <div id="films"></div>
+    </div>
+
+    <div class="card">
+      <h2>2학기 수행평가 ② 현대사 소개 전시회 계획서 <span class="tag">스캔본</span></h2>
+      <div id="exhibit"></div>
+    </div>
+
+    <div class="card">
+      <h2>한국사2 자기평가서 <span class="tag">작성</span></h2>
+      <p class="muted" style="margin-top:0">쓰는 동안 자동으로 저장돼요. 창을 닫았다가 같은 코드로 다시 들어오면 이어서 쓸 수 있어요.</p>
+      <form id="form" onsubmit="return false"></form>
+    </div>
+
+    <p class="foot" id="footTeacher2"></p>
+  </section>
+</div>
+
+<div class="bar hide" id="bar">
+  <div class="in">
+    <span class="save" id="saveState">아직 저장 전</span>
+    <span>
+      <span id="statusBadge" class="badge draft">작성 중</span>
+      <button class="btn" id="submitBtn" style="margin-left:8px">제출하기</button>
+    </span>
+  </div>
+</div>
+
+<script type="application/json" id="cfg">{"school":"부석고등학교","teacher":"정인호","title":"한국사2 자기평가서","questions":[{"id":"q1","no":1,"title":"1학기 과세특에 대한 수정 요청","guide":"요청 사항이 없는 경우 비워 두세요. 수정 요청이 반영되지 않을 수도 있습니다. (사실이 아닌 내용은 적을 수 없습니다.)","required":false,"rows":3,"important":false},{"id":"q2","no":2,"title":"관심 분야(혹은 진로)","guide":"예) 간호사, 공학 계열, 아직 정하지 못했다면 관심 있는 분야","required":true,"rows":2,"important":false},{"id":"q3","no":3,"title":"주제를 선택한 동기 ① 근현대사 영화를 통해 나와 타인의 삶 성찰하기","guide":"네 편의 영화 중 가장 깊이 생각해 본 장면 그리고 그 이유를 적어 주세요.","required":true,"rows":4,"important":false},{"id":"q4","no":4,"title":"주제를 선택한 동기 ② 현대사를 소개하는 전시회를 통해 오늘날의 당면 문제 해결하기","guide":"전시회에서 고른 사건(주제)과 그 사건을 고른 이유를 적어 주세요.","required":true,"rows":4,"important":false},{"id":"q5","no":5,"title":"활동을 진행하며 했던 자신의 준비 과정","guide":"수행평가를 위해 어떤 노력을 했고, 무엇에 중점을 두고 작성했나요? (찾아본 자료, 출처 등)","required":true,"rows":5,"important":false},{"id":"q6","no":6,"title":"활동을 하면서 알게 된 점과 느낀 점","guide":"생활기록부 작성을 위해 가장 중요한 부분입니다. \"좋았다\", \"재밌었다\"보다 무엇을 새로 알게 되었고 생각이 어떻게 바뀌었는지 구체적으로 적어 주세요.","required":true,"rows":7,"important":true},{"id":"q7","no":7,"title":"추가적인 탐구 계획","guide":"탐구한 것 중 더 연구하고 싶은 점이 있다면 적어 주세요. 1학년은 다양한 경험을, 2·3학년은 그중 더 배우고 싶은 것을 심화·확대해 나갑니다.","required":true,"rows":4,"important":false},{"id":"q8","no":8,"title":"노력한 부분과 학생부에 강조되어 기록될 부분","guide":"한국사 선생님이 추가로 알아야 할 부분이나 적어 주었으면 하는 것이 있다면 적어 주세요.","required":true,"rows":4,"important":false}],"open":true}</script>
+<script>
+ 
+var CONFIG = (function(){
+  try { return JSON.parse(document.getElementById('cfg').textContent); } catch (e) { return null; }
+})();
+var API_URL = 'https://script.google.com/macros/s/AKfycbwp0fk-_XARcyVjthF8z6kCiqZujaPsKhhL7zyL-fIKctMyLGjdt0Fr3LGxwe3IAkwu/exec';
+var PREVIEW = false;
+
+ 
+var MOCK = {
+  config: {
+    school: '부석고등학교', teacher: '정인호', title: '한국사2 자기평가서', open: true,
+    questions: [
+      {id:'q1',title:'1학기 과세특에 대한 수정 요청',guide:'요청 사항이 없는 경우 비워 두세요. 수정 요청이 반영되지 않을 수도 있습니다. (사실이 아닌 내용은 적을 수 없습니다.)',required:false,rows:3},
+      {id:'q2',title:'관심 분야(혹은 진로)',guide:'예) 간호사, 공학 계열, 아직 정하지 못했다면 관심 있는 분야',required:true,rows:2},
+      {id:'q3',title:'주제를 선택한 동기 ① 근현대사 영화를 통해 나와 타인의 삶 성찰하기',guide:'세 편의 영화 중 가장 깊이 생각해 본 장면이나 질문, 그리고 그 이유를 적어 주세요.',required:true,rows:4},
+      {id:'q4',title:'주제를 선택한 동기 ② 현대사를 소개하는 전시회를 통해 오늘날의 당면 문제 해결하기',guide:'전시회에서 고른 사건(주제)과 그 사건을 고른 이유를 적어 주세요.',required:true,rows:4},
+      {id:'q5',title:'활동을 진행하며 했던 자신의 준비 과정',guide:'수행평가를 위해 어떤 노력을 했고, 무엇에 중점을 두고 작성했나요? (찾아본 자료, 출처 등)',required:true,rows:5},
+      {id:'q6',title:'활동을 하면서 알게 된 점과 느낀 점',guide:'생활기록부 작성을 위해 가장 중요한 부분입니다. "좋았다", "재밌었다"보다 무엇을 새로 알게 되었고 생각이 어떻게 바뀌었는지 구체적으로 적어 주세요.',required:true,rows:7,important:true},
+      {id:'q7',title:'추가적인 탐구 계획',guide:'탐구한 것 중 더 연구하고 싶은 점이 있다면 적어 주세요. 1학년은 다양한 경험을, 2·3학년은 그중 더 배우고 싶은 것을 심화·확대해 나갑니다.',required:true,rows:4},
+      {id:'q8',title:'노력한 부분과 학생부에 강조되어 기록될 부분',guide:'한국사 선생님이 추가로 알아야 할 부분이나 적어 주었으면 하는 것이 있다면 적어 주세요.',required:true,rows:4}
+    ]
+  },
+  login: {
+    ok: true,
+    student: {ban:'0', no:'0', name:'예시학생'},
+    setuk: '(미리보기용 예시 문장) 생성형 AI를 역사 인물로 가정하고 가상 인터뷰를 진행함. 인물의 선택 이유를 묻자 당시 상황을 근거로 답변을 받음. 진위 여부를 파악하기 위해 교과서와 백과사전을 대조하였고 오류가 없다는 결론을 내리며 정보 활용 능력과 역사적 사고력을 향상시킴.',
+    films: [
+      {title:'말모이', submitted:true, items:[
+        {q:'1-1. 교사는 왜 학생의 뺨을 때렸을까요?', a:'(예시 답안) 학교에서 조선말을 썼기 때문이다.'},
+        {q:'7-2. 여러분이 생각하는 우리의 말과 글을 지켜야 하는 이유는 무엇입니까?', a:'(예시 답안) 말과 글에는 민족의 정체성과 역사가 담겨 있기 때문이다.'}
+      ]},
+      {title:'아이 캔 스피크', submitted:true, items:[
+        {q:'1-2. 옥분은 "우리가 아직 목숨이 붙어 있을 때" 사과하라고 말한다. 시간이 흘러 당사자가 모두 세상을 떠나면, 사과는 의미를 잃는가?', a:'(예시 답안) 의미를 완전히 잃지는 않지만, 피해자가 직접 듣지 못하는 사과는 반쪽짜리가 된다.'}
+      ]},
+      {title:'효자동 이발사', submitted:false, items:[]}
+    ],
+    exhibit: 0,
+    saved: null,
+    open: true
+  }
+};
+if (!CONFIG) CONFIG = MOCK.config;
+
+ 
+function api(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  if (PREVIEW) {
+    return new Promise(function(res, rej){
+      setTimeout(function(){
+        if (fn === 'login') return args[0].toUpperCase() === 'DEMO01' ? res(MOCK.login) : res({ok:false, message:'미리보기에서는 DEMO01 을 입력하세요.'});
+        if (fn === 'saveDraft') return res({status:'작성 중', savedAt: Date.now()});
+        if (fn === 'submitSelf') return res({status:'제출 완료', savedAt: Date.now()});
+        rej(new Error('미리보기에서는 지원하지 않아요.'));
+      }, 350);
+    });
+  }
+  // 구글 로그인 상태와 상관없이 열리도록, 쿠키 없이 Apps Script에 요청한다
+  var tries = fn === 'saveDraft' || fn === 'submitSelf' ? 1 : 2;
+  function once(){
+    return fetch(API_URL, {
+      method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify({fn: fn, args: args})
+    }, function(){ var e = new Error('인터넷 연결을 확인하고 다시 시도해 주세요.'); e.net = true; throw e; }).then(function(r){
+      if (!r.ok) { var e = new Error('서버가 잠시 바빠요. 잠시 후 다시 시도해 주세요.'); e.net = true; throw e; }
+      return r.json();
+    }).then(function(j){
+      if (!j || !j.ok) throw new Error((j && j.error) || '요청을 처리하지 못했어요.');
+      return j.result;
+    });
+  }
+  return once().catch(function(e){
+    if (e.net && --tries > 0) return new Promise(function(r){ setTimeout(r, 1200); }).then(once);
+    throw e;
+  });
+}
+
+ 
+var CODE = '', DATA = null, dirty = false, saving = false, lastServer = 0, timer = null, bound = false;
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function hhmm(t){ var d = new Date(t); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2); }
+function localKey(){ return 'sae2026_' + CODE; }
+
+ 
+$('schoolName').textContent = $('schoolName2').textContent = CONFIG.school;
+$('pageTitle').textContent = $('pageTitle2').textContent = CONFIG.title;
+$('footTeacher').textContent = $('footTeacher2').textContent = CONFIG.school + ' · 역사 교사 ' + CONFIG.teacher;
+// 설정 탭의 문항·제출 받기 값을 최신으로 가져온다
+api('config').then(function(c){ if (c && c.questions && c.questions.length) { CONFIG.questions = c.questions; CONFIG.open = c.open; } }).catch(function(){});
+if (PREVIEW) $('loginErr').textContent = '미리보기 화면이에요. DEMO01 을 입력해 보세요.';
+
+$('codeInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') doLogin(); });
+$('loginBtn').addEventListener('click', doLogin);
+
+function doLogin(){
+  var code = $('codeInput').value.trim().toUpperCase();
+  if (code.length !== 6) { $('loginErr').textContent = '코드 6자리를 입력해 주세요.'; return; }
+  $('loginBtn').disabled = true; $('loginBtn').innerHTML = '<span class="spin"></span>';
+  api('login', code).then(function(r){
+    $('loginBtn').disabled = false; $('loginBtn').textContent = '확인';
+    if (!r.ok) { $('loginErr').textContent = r.message; return; }
+    CODE = code;
+    if (r.admin) { renderAdmin(r.list); return; }
+    DATA = r; render();
+  }).catch(function(e){
+    $('loginBtn').disabled = false; $('loginBtn').textContent = '확인';
+    $('loginErr').textContent = '잠시 후 다시 시도해 주세요. (' + (e && e.message || e) + ')';
+  });
+}
+
+ 
+function render(){
+  $('loginView').classList.add('hide');
+  $('mainView').classList.remove('hide');
+  $('bar').classList.toggle('hide', !!DATA.preview);
+  $('adminView').classList.add('hide');
+  $('backBtn').classList.toggle('hide', !DATA.preview);
+  $('submittedNotice').classList.add('hide');
+  setBadge(''); $('submitBtn').disabled = false; $('submitBtn').textContent = '제출하기';
+  $('saveState').className = 'save'; $('saveState').textContent = '';
+  window.scrollTo(0, 0);
+  var s = DATA.student;
+  $('who').innerHTML = '1학년 <b>' + esc(s.ban) + '반 ' + esc(s.no) + '번 ' + esc(s.name) + '</b>' + (DATA.preview ? ' <span class="tag">선생님 미리보기 · 저장 안 됨</span>' : '');
+
+  $('setuk').textContent = DATA.setuk || '아직 등록된 1학기 세특 내용이 없어요. 궁금한 점은 선생님께 문의해 주세요.';
+
+  $('films').innerHTML = DATA.films.map(function(f, i){
+    var body = f.submitted
+      ? '<div class="qa">' + f.items.map(function(it){
+          return '<div class="q">' + esc(it.q) + '</div><div class="a' + (it.a ? '' : ' empty') + '">' + (it.a ? esc(it.a) : '(답하지 않음)') + '</div>';
+        }).join('') + '</div>'
+      : '<p class="muted" style="margin:10px 0 0">제출한 답안이 없어요.</p>';
+    return '<details class="film"><summary>' + esc(f.title) + '</summary>' + body + '</details>';
+  }).join('');
+
+  if (!DATA.exhibit) {
+    $('exhibit').innerHTML = '<p class="muted" style="margin:0">스캔본을 준비하고 있어요. 준비되면 이 자리에 내 전시회 계획서가 보여요.</p>';
+  } else {
+    var html = '<details class="film" id="exDet"><summary>내 전시회 계획서 (' + DATA.exhibit + '쪽)</summary><div class="pages">';
+    for (var p = 0; p < DATA.exhibit; p++) html += '<img id="pg' + p + '" alt="' + (p+1) + '쪽 불러오는 중">';
+    $('exhibit').innerHTML = html + '</div></details>';
+    var exLoaded = false;
+    
+    $('exDet').addEventListener('toggle', function(){
+      if (!this.open || exLoaded) return;
+      exLoaded = true;
+      (function load(p){
+        if (p >= DATA.exhibit) return;
+        api('getExhibitPage', CODE, p, DATA.student.ban, DATA.student.no).then(function(src){ $('pg' + p).src = src; load(p + 1); })
+          .catch(function(){ $('pg' + p).alt = (p+1) + '쪽을 불러오지 못했어요.'; load(p + 1); });
+      })(0);
+    });
+  }
+
+  
+  
+  function qNo(q){ return q.no || Number(String(q.id).replace(/\D/g, '')); }
+  function qHtml(q, label){
+    return '<div class="q-block' + (q.important ? ' important' : '') + '" style="' + (label ? '' : 'margin:0') + '">' +
+      '<label for="' + q.id + '">' + label + esc(q.title) + (q.required ? '<span class="req">필수</span>' : '<span class="muted" style="font-weight:400;font-size:13px;margin-left:4px">(선택)</span>') + '</label>' +
+      '<div class="guide">' + esc(q.guide) + '</div>' +
+      '<textarea id="' + q.id + '" rows="' + (q.rows || 4) + '"></textarea>' +
+      '<div class="count" id="' + q.id + '_c">0자</div></div>';
+  }
+  $('setukReq').innerHTML = CONFIG.questions.filter(function(q){ return qNo(q) === 1; }).map(function(q){ return qHtml(q, ''); }).join('');
+  $('form').innerHTML = CONFIG.questions.filter(function(q){ return qNo(q) !== 1; }).map(function(q, i){ return qHtml(q, (i + 1) + '. '); }).join('');
+
+  
+  var server = DATA.saved, local = null;
+  if (!DATA.preview) { try { local = JSON.parse(localStorage.getItem(localKey()) || 'null'); } catch (e) {} }
+  var use = server ? server.answers : null;
+  if (local && (!server || local.t > (server.savedAt || 0))) { use = local.a; dirty = true; }
+  CONFIG.questions.forEach(function(q){
+    var el = $(q.id);
+    el.value = (use && use[q.id]) || '';
+    count(q.id);
+    el.addEventListener('input', function(){ count(q.id); onEdit(); });
+  });
+  if (server) { lastServer = server.savedAt; setBadge(server.status); $('saveState').textContent = '마지막 저장 ' + hhmm(server.savedAt); }
+  if (server && server.submittedAt) showSubmitted(server.submittedAt);
+  if (!DATA.open) closeForm();
+
+  if (!DATA.preview) {
+    if (timer) clearInterval(timer);
+    timer = setInterval(function(){ if (dirty) pushDraft(); }, 15000);
+    if (!bound) {
+      bound = true;
+      document.addEventListener('visibilitychange', function(){ if (document.hidden && dirty && DATA && !DATA.preview) pushDraft(); });
+      window.addEventListener('pagehide', function(){ if (dirty && DATA && !DATA.preview) pushDraft(); });
+      $('submitBtn').addEventListener('click', doSubmit);
+    }
+  }
+}
+
+ 
+function logout(){
+  if (dirty && DATA && !DATA.preview) pushDraft();
+  if (timer) { clearInterval(timer); timer = null; }
+  CODE = ''; DATA = null; dirty = false;
+  $('mainView').classList.add('hide'); $('adminView').classList.add('hide'); $('bar').classList.add('hide');
+  $('loginView').classList.remove('hide');
+  $('codeInput').value = ''; $('loginErr').textContent = '';
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function(e){
+  if (e.target.closest && e.target.closest('.logout')) logout();
+});
+
+ 
+function renderAdmin(list){
+  $('loginView').classList.add('hide'); $('mainView').classList.add('hide'); $('bar').classList.add('hide');
+  $('adminView').classList.remove('hide');
+  var n = {done:0, draft:0, none:0}, bans = {};
+  list.forEach(function(s){
+    n[s.status === '제출 완료' ? 'done' : (s.status === '미작성' ? 'none' : 'draft')]++;
+    (bans[s.ban] = bans[s.ban] || []).push(s);
+  });
+  $('adminSum').innerHTML = '<div class="stats"><div class="stat"><b>' + list.length + '</b><span>전체</span></div><div class="stat st-done"><b>' + n.done + '</b><span>제출</span></div><div class="stat st-draft"><b>' + n.draft + '</b><span>작성 중</span></div><div class="stat st-none"><b>' + n.none + '</b><span>미작성</span></div></div>';
+  $('adminList').innerHTML = Object.keys(bans).sort(function(a, b){ return a - b; }).map(function(b){
+    var arr = bans[b], d = arr.filter(function(s){ return s.status === '제출 완료'; }).length;
+    return '<div class="card adm-ban"><h2>' + esc(b) + '반 <span class="muted">제출 ' + d + ' / ' + arr.length + '</span></h2><div class="prog"><i style="width:' + Math.round(d / arr.length * 100) + '%"></i></div>' +
+      arr.map(function(s){
+        var cls = s.status === '제출 완료' ? 'st-done' : (s.status === '미작성' ? 'st-none' : 'st-draft');
+        return '<button class="adm-row" data-ban="' + esc(s.ban) + '" data-no="' + esc(s.no) + '"><span>' + esc(s.no) + '번 ' + esc(s.name) + '</span><span class="' + cls + '">' + esc(s.status) + '</span></button>';
+      }).join('') + '</div>';
+  }).join('');
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function(e){
+  var b = e.target.closest ? e.target.closest('.adm-row') : null;
+  if (!b || b.disabled) return;
+  b.disabled = true;
+  api('adminPreview', CODE, b.getAttribute('data-ban'), b.getAttribute('data-no')).then(function(r){
+    b.disabled = false; DATA = r; render();
+  }).catch(function(){ b.disabled = false; b.lastChild.textContent = '불러오지 못함'; });
+});
+$('backBtn').addEventListener('click', function(){
+  api('login', CODE).then(function(r){ if (r.admin) renderAdmin(r.list); });
+});
+
+function count(id){ $(id + '_c').textContent = $(id).value.length + '자'; }
+function answers(){ var a = {}; CONFIG.questions.forEach(function(q){ a[q.id] = $(q.id).value; }); return a; }
+
+function onEdit(){
+  dirty = true;
+  try { localStorage.setItem(localKey(), JSON.stringify({t: Date.now(), a: answers()})); } catch (e) {}
+  $('saveState').className = 'save';
+  $('saveState').textContent = '이 기기에 임시 저장됨';
+}
+
+function pushDraft(){
+  if (saving || !DATA.open) return;
+  saving = true; dirty = false;
+  $('saveState').innerHTML = '<span class="spin"></span> 저장 중';
+  api('saveDraft', CODE, answers()).then(function(r){
+    saving = false; lastServer = r.savedAt; setBadge(r.status);
+    $('saveState').className = 'save ok';
+    $('saveState').textContent = '저장됨 ' + hhmm(r.savedAt);
+  }).catch(function(){
+    saving = false; dirty = true;
+    $('saveState').className = 'save';
+    $('saveState').textContent = '서버 저장 실패 · 이 기기에는 저장됨';
+  });
+}
+
+function doSubmit(){
+  var a = answers();
+  var miss = CONFIG.questions.filter(function(q){ return q.required && !a[q.id].trim(); });
+  if (miss.length) {
+    var first = $(miss[0].id); first.focus(); first.scrollIntoView({behavior:'smooth', block:'center'});
+    $('saveState').className = 'save';
+    $('saveState').textContent = '필수 문항 ' + miss.length + '개가 비어 있어요.';
+    return;
+  }
+  $('submitBtn').disabled = true; $('submitBtn').innerHTML = '<span class="spin"></span>';
+  api('submitSelf', CODE, a).then(function(r){
+    dirty = false; $('submitBtn').disabled = false; $('submitBtn').textContent = '다시 제출하기';
+    setBadge(r.status); showSubmitted(r.savedAt);
+    $('saveState').className = 'save ok'; $('saveState').textContent = '제출됨 ' + hhmm(r.savedAt);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }).catch(function(e){
+    $('submitBtn').disabled = false; $('submitBtn').textContent = '제출하기';
+    $('saveState').className = 'save'; $('saveState').textContent = (e && e.message) || '제출하지 못했어요. 다시 시도해 주세요.';
+  });
+}
+
+function setBadge(st){
+  var b = $('statusBadge');
+  b.textContent = st || '작성 중';
+  b.className = 'badge ' + (st === '제출 완료' ? 'done' : 'draft');
+  if (st === '제출 완료' || st === '제출 후 수정 중') $('submitBtn').textContent = '다시 제출하기';
+}
+function showSubmitted(t){
+  var n = $('submittedNotice');
+  n.textContent = '자기평가서를 제출했어요 (' + new Date(t).toLocaleString('ko-KR') + '). 고칠 부분이 있으면 수정한 뒤 다시 제출하면 돼요.';
+  n.classList.remove('hide');
+}
+function closeForm(){
+  CONFIG.questions.forEach(function(q){ $(q.id).readOnly = true; });
+  $('submitBtn').disabled = true; $('submitBtn').textContent = '제출 마감';
+}
+</script>
+</body>
+</html>
