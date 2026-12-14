@@ -78,6 +78,14 @@
   .qa .a.empty{color:var(--faint);font-style:normal;border-left-color:transparent;padding-left:0}
   details.film > .muted{margin:0 0 16px!important}
   .pages{padding-bottom:10px}
+  .inapp{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:14px;line-height:1.5;text-align:left}
+  .zoomhint{font-size:12.5px;color:var(--faint);margin:8px 2px 0}
+  .pages .pgbox img{cursor:zoom-in}
+  #zoomView{position:fixed;inset:0;z-index:50;background:rgba(20,16,12,.94);overflow:auto;-webkit-overflow-scrolling:touch}
+  #zoomView img{display:block;width:100%;height:auto;margin:0 auto;background:#fff}
+  #zoomView.big img{width:220%;max-width:none}
+  #zoomBar{position:fixed;left:0;right:0;bottom:0;z-index:51;display:flex;gap:10px;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(20,16,12,.85)}
+  #zoomBar button{min-height:44px;padding:0 20px;font:inherit;font-weight:700;border:0;border-radius:999px;background:#fff;color:#24211c}
   .pgbox{margin-top:10px}.pages .pgbox img{display:none;margin-top:0}.pgmsg{padding:28px 14px;text-align:center;color:var(--faint);font-size:14px;border:1px dashed var(--line);border-radius:12px;background:var(--fill)}
   .pgretry{margin-left:6px;padding:8px 14px;font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:999px;cursor:pointer}
   .pages img{display:block;width:100%;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:var(--fill);min-height:140px;box-shadow:0 2px 10px rgba(60,45,20,.07)}
@@ -179,6 +187,7 @@
     <h1 id="pageTitle"></h1>
     <p class="muted">선생님께 받은 <b>개인 코드 6자리</b>를 입력하세요.<br>내 1학기 세특과 2학기 수행평가 자료를 확인하고 자기평가서를 쓸 수 있어요.</p>
     <input id="codeInput" maxlength="6" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="······">
+    <div class="inapp hide" id="inappNote"></div>
     <div class="err" id="loginErr"></div>
     <button class="btn" id="loginBtn" style="width:100%">확인</button>
     <p class="foot" id="footTeacher"></p>
@@ -390,7 +399,7 @@ function render(){
   } else {
     var html = '<details class="film" id="exDet"><summary>내 전시회 계획서 (' + DATA.exhibit + '쪽)</summary><div class="pages">';
     for (var p = 0; p < DATA.exhibit; p++) html += '<div class="pgbox" id="pb' + p + '"><img id="pg' + p + '" alt="' + (p+1) + '쪽"><div class="pgmsg" id="pm' + p + '">' + (p+1) + '쪽 불러오는 중…</div></div>';
-    $('exhibit').innerHTML = html + '</div></details>';
+    $('exhibit').innerHTML = html + '<p class="zoomhint">사진을 누르면 크게 볼 수 있어요.</p></div></details>';
     var exState = [], lastErr = '';   // 쪽마다: 0 대기, 1 불러오는 중, 2 완료
     // 큰 그림을 data 주소 대신 Blob으로 바꿔 넣는다 (휴대폰 메모리·표시 안정성)
     function toBlobUrl(src){
@@ -421,6 +430,8 @@ function render(){
       for (var p = 0; p < DATA.exhibit; p++) (function(p){ chain = chain.then(function(){ return loadPage(p, 0); }); })(p);
     }
     $('exDet').addEventListener('toggle', function(){ if (this.open) loadAll(); });
+    // 펼치기 전에 미리 받아 둔다 (한꺼번에 몰리지 않게 시간 차를 둠)
+    if (!DATA.preview) setTimeout(loadAll, 3000 + Math.random() * 7000);
     $('exDet').querySelector('summary').addEventListener('click', function(){ setTimeout(function(){ if ($('exDet').open) loadAll(); }, 0); });
     $('exhibit').addEventListener('click', function(e){
       var b = e.target.closest && e.target.closest('.pgretry');
@@ -575,6 +586,40 @@ function closeForm(){
   CONFIG.questions.forEach(function(q){ $(q.id).readOnly = true; });
   $('submitBtn').disabled = true; $('submitBtn').textContent = '제출 마감';
 }
+</script>
+<div id="zoomView" class="hide" aria-label="크게 보기"><img id="zoomImg" alt="전시회 계획서 크게 보기"></div>
+<div id="zoomBar" class="hide"><button type="button" id="zoomToggle">더 크게</button><button type="button" id="zoomClose">닫기</button></div>
+<script>
+(function(){
+  function $(id){ return document.getElementById(id); }
+  // 앱 안 브라우저(카카오톡·네이버·인스타 등) 안내
+  var ua = navigator.userAgent || '';
+  if (/KAKAOTALK/i.test(ua)) {
+    location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+  }
+  if (/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\/|DaumApps|everytime|; wv\)/i.test(ua)) {
+    var n = $('inappNote');
+    n.innerHTML = '지금은 <b>앱 안의 브라우저</b>로 열려 있어요. 전시회 계획서 사진이 안 보일 수 있으니, 오른쪽 위(또는 아래) <b>⋮ 메뉴 → 다른 브라우저로 열기</b>(크롬·사파리·삼성 인터넷)를 눌러 주세요.';
+    n.classList.remove('hide');
+  }
+  // 스캔본 크게 보기
+  document.addEventListener('click', function(e){
+    var img = e.target;
+    if (img && img.tagName === 'IMG' && img.closest && img.closest('.pgbox') && img.src) {
+      $('zoomImg').src = img.src;
+      $('zoomView').classList.remove('hide', 'big'); $('zoomBar').classList.remove('hide');
+      $('zoomToggle').textContent = '더 크게'; $('zoomView').scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+    }
+  });
+  $('zoomToggle').addEventListener('click', function(){
+    var big = $('zoomView').classList.toggle('big');
+    this.textContent = big ? '화면에 맞추기' : '더 크게';
+  });
+  function closeZoom(){ $('zoomView').classList.add('hide'); $('zoomBar').classList.add('hide'); document.body.style.overflow = ''; }
+  $('zoomClose').addEventListener('click', closeZoom);
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeZoom(); });
+})();
 </script>
 </body>
 </html>
